@@ -5,7 +5,8 @@
  * as long as wss://irc-ws.chat.twitch.tv is in the app.json network whitelist.
  */
 
-const IRC_URL = 'wss://irc-ws.chat.twitch.tv:443';
+// Host must match the app.json network whitelist entry exactly (no explicit port; 443 is the wss default).
+const IRC_URL = 'wss://irc-ws.chat.twitch.tv';
 
 /** Parse IRCv3 tags ("@key=value;key2=value2 ...") into an object. */
 function parseTags(raw) {

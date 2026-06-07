@@ -23,7 +23,6 @@ import {
   CreateStartUpPageContainer,
   TextContainerUpgrade,
   BridgeEvent,
-  EvenHubEventType,
   OsEventTypeList,
 } from '@evenrealities/even_hub_sdk';
 import { connectTwitchChat } from './twitch.js';
@@ -161,17 +160,20 @@ function teardown() {
 }
 
 function handleEvenHubEvent(e) {
-  const { type, payload } = e.detail || {};
-  if (!payload) return;
+  // The SDK dispatches an EvenHubEvent: { textEvent?, sysEvent?, listEvent?, audioEvent?, jsonData? }.
+  // Read whichever sub-event is present; each carries an OsEventTypeList eventType.
+  const ev = e.detail || {};
 
-  if (type === EvenHubEventType.textEvent) {
-    if (payload.eventType === OsEventTypeList.CLICK_EVENT) cycleMode();
-    else if (payload.eventType === OsEventTypeList.DOUBLE_CLICK_EVENT) exitApp();
+  if (ev.textEvent) {
+    // Root-page taps. Double tap exits; anything else (CLICK_EVENT, which the SDK may
+    // normalize from 0 to undefined) cycles the filter mode.
+    if (ev.textEvent.eventType === OsEventTypeList.DOUBLE_CLICK_EVENT) exitApp();
+    else cycleMode();
     return;
   }
 
-  if (type === EvenHubEventType.sysEvent) {
-    switch (payload.eventType) {
+  if (ev.sysEvent) {
+    switch (ev.sysEvent.eventType) {
       case OsEventTypeList.FOREGROUND_EXIT_EVENT:
         state.paused = true; // backgrounded: stop pushing to BLE
         break;
