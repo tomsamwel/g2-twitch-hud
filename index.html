@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twitch Chat HUD — Even G2</title>
+  <style>
+    /* Browser mock of the G2 display: 576x288, green-on-black, single font.
+       On real glasses none of this CSS applies — the firmware renders plain text. */
+    body { background: #111; color: #ccc; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; }
+    h1 { font-size: 16px; font-weight: 600; color: #9be89b; margin: 0; }
+    #glasses { background: #000; border: 2px solid #333; border-radius: 12px; padding: 18px; box-shadow: 0 0 40px rgba(60, 255, 120, .08); }
+    #screen {
+      width: 576px; height: 288px; overflow: hidden; white-space: pre-wrap; word-break: break-word;
+      color: #4eff7e; font-size: 17px; line-height: 1.35;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      text-shadow: 0 0 6px rgba(78, 255, 126, .6);
+    }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    button, input { background: #222; color: #ddd; border: 1px solid #444; border-radius: 6px; padding: 8px 14px; font-size: 14px; }
+    button { cursor: pointer; }
+    button:hover { border-color: #4eff7e; }
+    .hint { font-size: 12px; color: #777; max-width: 620px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Twitch Chat HUD — Even G2 (browser preview)</h1>
+  <div id="glasses"><div id="screen">booting…</div></div>
+  <div class="controls">
+    <form id="channel-form">
+      <input id="channel-input" placeholder="twitch channel" />
+      <button type="submit">join</button>
+    </form>
+    <button id="cycle">mode: <span id="mode">PRIORITY</span> (tap = temple tap)</button>
+  </div>
+  <p class="hint">
+    This page is a pixel-faithful stand-in for the 576×288 G2 display. On real glasses the same
+    text goes through the Even Hub bridge instead. Run <code>npm run sim</code> for the official simulator,
+    or sideload via QR from the Even Realities app.
+  </p>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
